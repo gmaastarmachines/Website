@@ -148,10 +148,11 @@ npx --yes tsx --test src/data/*.test.ts src/utils/*.test.ts src/server/*.test.ts
 
 ---
 
-## 👨‍💻 Developer
+## 👨‍💻 Developed by
 
 ### Smit Morjariya
-**Front-End Developer**  
+**Front-End Developer** 
+🔗 Portfolio Website: [https://smitmorjariya.vercel.app/](https://smitmorjariya.vercel.app/) 
 🔗 LinkedIn: [https://www.linkedin.com/in/smitmorjariya/](https://www.linkedin.com/in/smitmorjariya/)  
 🔗 GitHub: [https://github.com/smitmorjariya](https://github.com/smitmorjariya)
 
