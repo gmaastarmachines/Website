@@ -1,0 +1,6 @@
+{
+  "name": "Gmaastar Instruments – Machine Controls",
+  "description": "Industrial balancing machines and touchscreen encoder technology control panels manufactured by Gmaastar Instruments – Machine Controls, Rajkot, Gujarat, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
