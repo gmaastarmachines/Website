@@ -69,8 +69,7 @@ The primary goal of this project is to provide **Gmaastar Instruments – Machin
 
 ## 🌐 Live Demo
 
-<!-- Add your live production URL below once deployed -->
-🔗 [Live Website URL](#)
+🔗 [https://gmaastar.vercel.app/](https://gmaastar.vercel.app/)
 
 ---
 
