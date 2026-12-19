@@ -1,13 +1,11 @@
 import React, {useRef, useState} from 'react';
-import {Facebook, Instagram, Youtube} from 'lucide-react';
+import {Instagram} from 'lucide-react';
 import {COMPANY_PROFILE, type SocialProfile} from '../data/company';
 import {WhatsAppContactModal} from './WhatsAppContactModal';
 import {WhatsAppIcon} from './WhatsAppIcon';
 
-function getSocialIcon(id: SocialProfile['id']) {
-  if (id === 'instagram') return Instagram;
-  if (id === 'facebook') return Facebook;
-  return Youtube;
+function getSocialIcon(_id: SocialProfile['id']) {
+  return Instagram;
 }
 
 export const SocialLinksBar: React.FC = () => {

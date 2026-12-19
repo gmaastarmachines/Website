@@ -292,8 +292,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedProduc
                 Official Social Channels
               </h3>
               <p className="text-sm text-[var(--text-secondary)]">
-                Follow our official Instagram account. Facebook and YouTube profiles will activate
-                as soon as official links are provided.
+                Follow our official Instagram account.
               </p>
               <SocialLinksBar />
             </div>

@@ -5,7 +5,7 @@ export interface PhoneContact {
 }
 
 export interface SocialProfile {
-  id: 'instagram' | 'facebook' | 'youtube';
+  id: 'instagram';
   name: string;
   handle: string | null;
   url: string | null;
@@ -83,18 +83,6 @@ export const COMPANY_PROFILE: CompanyProfile = {
       name: 'Instagram',
       handle: '@gmaastar',
       url: 'https://www.instagram.com/gmaastar/',
-    },
-    {
-      id: 'facebook',
-      name: 'Facebook',
-      handle: null,
-      url: null,
-    },
-    {
-      id: 'youtube',
-      name: 'YouTube',
-      handle: null,
-      url: null,
     },
   ],
 };
