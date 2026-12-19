@@ -23,7 +23,7 @@ export const WHY_CHOOSE_SECTION_COPY = {
 } as const;
 
 /**
- * Six text-focused cards strictly sourced from confirmed Gmaastar Instruments – Machine Controls information.
+ * Six text-focused cards strictly sourced from confirmed Gmaastar Instruments Machines Controls information.
  * No unverified metrics, years, awards, certifications, specifications, or marketing claims are included.
  */
 export const WHY_CHOOSE_FEATURES: WhyChooseFeature[] = [

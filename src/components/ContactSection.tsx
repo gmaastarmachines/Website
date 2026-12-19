@@ -193,7 +193,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({preselectedProduc
             Contact &amp; Business Enquiries
           </p>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-[var(--text-primary)] tracking-tight headline-balance">
-            Connect with Gmaastar Instruments – Machine Controls
+            Connect with Gmaastar Instruments Machines Controls
           </h2>
           <p className="text-base text-[var(--text-secondary)] leading-relaxed">
             Reach our Rajkot manufacturing office directly by telephone or submit a product enquiry

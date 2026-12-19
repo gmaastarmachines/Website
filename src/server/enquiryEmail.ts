@@ -155,7 +155,7 @@ export function buildCompanyEnquiryEmail(context: EnquiryEmailContext): EmailMes
   const subject = 'New Business Enquiry – Gmaastar Instruments';
 
   const text = [
-    'New Business Enquiry – Gmaastar Instruments – Machine Controls',
+    'New Business Enquiry – Gmaastar Instruments Machines Controls',
     '==============================================================',
     `Reference ID:       ${referenceId}`,
     `Submitted At:       ${formatReadableTimestamp(receivedAt)}`,
@@ -189,7 +189,7 @@ export function buildCompanyEnquiryEmail(context: EnquiryEmailContext): EmailMes
             <tr>
               <td style="background-color:#0B172A;padding:24px 28px;border-bottom:3px solid #0077CC;">
                 <p style="margin:0 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#38BDF8;font-weight:bold;">
-                  Gmaastar Instruments – Machine Controls
+                  Gmaastar Instruments Machines Controls
                 </p>
                 <h1 style="margin:0;font-size:22px;line-height:1.3;color:#F8FAFC;font-weight:bold;">
                   New Business Enquiry
@@ -260,7 +260,7 @@ export function buildCompanyEnquiryEmail(context: EnquiryEmailContext): EmailMes
             </tr>
             <tr>
               <td style="padding:16px 28px;background-color:#F8FAFC;border-top:1px solid #E2E8F0;font-size:12px;color:#64748B;">
-                Sent automatically from the Gmaastar Instruments – Machine Controls Business Enquiry Form.
+                Sent automatically from the Gmaastar Instruments Machines Controls Business Enquiry Form.
               </td>
             </tr>
           </table>
@@ -297,12 +297,12 @@ export function buildCustomerConfirmationEmail(
   const safePhone1 = escapeHtml(COMPANY_PROFILE.phones[0].display);
   const safePhone2 = escapeHtml(COMPANY_PROFILE.phones[1].display);
 
-  const subject = 'Enquiry Received – Gmaastar Instruments – Machine Controls';
+  const subject = 'Enquiry Received – Gmaastar Instruments Machines Controls';
 
   const text = [
     `Dear ${enquiry.fullName},`,
     '',
-    'Thank you for contacting Gmaastar Instruments – Machine Controls.',
+    'Thank you for contacting Gmaastar Instruments Machines Controls.',
     'We have received your business enquiry and our team will review your requirements and get back to you.',
     '',
     'Submitted Enquiry Details:',
@@ -341,7 +341,7 @@ export function buildCustomerConfirmationEmail(
             <tr>
               <td style="background-color:#0B172A;padding:24px 28px;border-bottom:3px solid #0077CC;">
                 <p style="margin:0 0 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#38BDF8;font-weight:bold;">
-                  Gmaastar Instruments – Machine Controls
+                  Gmaastar Instruments Machines Controls
                 </p>
                 <h1 style="margin:0;font-size:21px;line-height:1.3;color:#F8FAFC;font-weight:bold;">
                   Thank You for Your Enquiry
@@ -354,7 +354,7 @@ export function buildCustomerConfirmationEmail(
                   Dear ${safeName},
                 </p>
                 <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#334155;">
-                  Thank you for contacting <strong>Gmaastar Instruments – Machine Controls</strong>. This is to confirm that we have received your business enquiry. Here is a copy of the details you submitted:
+                  Thank you for contacting <strong>Gmaastar Instruments Machines Controls</strong>. This is to confirm that we have received your business enquiry. Here is a copy of the details you submitted:
                 </p>
 
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #E2E8F0;border-radius:6px;margin:20px 0;">
@@ -434,7 +434,7 @@ export function buildCustomerConfirmationEmail(
 
                 <p style="margin:0;font-size:14px;line-height:1.6;color:#334155;">
                   Warm regards,<br />
-                  <strong>Gmaastar Instruments – Machine Controls</strong>
+                  <strong>Gmaastar Instruments Machines Controls</strong>
                 </p>
               </td>
             </tr>

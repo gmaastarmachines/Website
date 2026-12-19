@@ -38,17 +38,17 @@ export interface CompanyProfile {
 }
 
 export const COMPANY_PROFILE: CompanyProfile = {
-  name: 'Gmaastar Instruments – Machine Controls',
+  name: 'Gmaastar Instruments Machines Controls',
   shortName: 'Gmaastar Instruments',
-  division: 'Machine Controls',
+  division: 'Machines Controls',
   contactPerson: {
     name: 'Jeyakumar',
     role: 'Chief Executive',
   },
   officialAddress: {
-    full: 'Gmaastar Instruments machines controls, Plot No. 1, Phase 2, R.K. Industrial Park, Rampara Beti Road, Near Hirasar Airport, Rajkot – 360023, Gujarat, India.',
+    full: 'Gmaastar Instruments Machines Controls, Plot No. 1, Phase 2, R.K. Industrial Park, Rampara Beti Road, Near Hirasar Airport, Rajkot – 360023, Gujarat, India.',
     lines: [
-      'Gmaastar Instruments machines controls',
+      'Gmaastar Instruments Machines Controls',
       'Plot No. 1, Phase 2, R.K. Industrial Park',
       'Rampara Beti Road, Near Hirasar Airport',
       'Rajkot – 360023, Gujarat, India',
@@ -58,7 +58,7 @@ export const COMPANY_PROFILE: CompanyProfile = {
     postalCode: '360023',
     country: 'India',
     mapsSearchQuery:
-      'Gmaastar Instruments machines controls, Plot No. 1, Phase 2, R.K. Industrial Park, Rampara Beti Road, Rajkot, Gujarat, India',
+      'Gmaastar Instruments Machines Controls, Plot No. 1, Phase 2, R.K. Industrial Park, Rampara Beti Road, Rajkot, Gujarat, India',
     mapsFallbackQuery: 'R.K. Industrial Park, Rampara Beti Road, Rajkot, Gujarat, India',
   },
   googleMapsUrl: 'https://maps.app.goo.gl/ED4bTsGMYcvVZnsQ7',

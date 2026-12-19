@@ -30,7 +30,7 @@ export const ControlPanelsSection: React.FC<ControlPanelsSectionProps> = ({
                 Fully Touchscreen Encoder Technology Control Panels
               </h2>
               <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                Gmaastar Instruments – Machine Controls manufactures dedicated balancing machine
+                Gmaastar Instruments Machines Controls manufactures dedicated balancing machine
                 control systems designed for compatibility across all types of balancing machines.
               </p>
             </div>

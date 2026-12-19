@@ -248,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
               GMAASTAR
             </span>
             <span className="text-[10.5px] sm:text-[11.5px] font-medium text-[var(--text-muted)] leading-[1.2] tracking-[0.01em] whitespace-nowrap mt-0.5">
-              Instruments Machines Control
+              Instruments Machines Controls
             </span>
           </span>
         </a>

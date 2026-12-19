@@ -59,7 +59,7 @@ const SECTION_SEO_MAP: Record<Exclude<SeoViewKey, 'product-category'>, SectionSe
   about: {
     title: 'About Gmaastar Instruments – Rajkot Manufacturer',
     description:
-      'Learn about Gmaastar Instruments – Machine Controls in R.K. Industrial Park, Rajkot, Gujarat. In-house balancing machine and control panel manufacturing.',
+      'Learn about Gmaastar Instruments Machines Controls in R.K. Industrial Park, Rajkot, Gujarat. In-house balancing machine and control panel manufacturing.',
     canonicalPath: '/about',
     schemaType: 'AboutPage',
   },
@@ -87,7 +87,7 @@ const SECTION_SEO_MAP: Record<Exclude<SeoViewKey, 'product-category'>, SectionSe
   contact: {
     title: 'Contact Gmaastar Instruments – Rajkot, Gujarat',
     description:
-      'Contact Gmaastar Instruments – Machine Controls in R.K. Industrial Park, Rajkot, Gujarat by phone, WhatsApp, or business enquiry form for machine quotes.',
+      'Contact Gmaastar Instruments Machines Controls in R.K. Industrial Park, Rajkot, Gujarat by phone, WhatsApp, or business enquiry form for machine quotes.',
     canonicalPath: '/contact',
     schemaType: 'ContactPage',
   },
@@ -105,7 +105,7 @@ const CATEGORY_SEO_MAP: Record<
   'vertical-balancing-machines': {
     title: 'Vertical Balancing Machines | Gmaastar Instruments',
     description:
-      'Explore industrial Vertical Balancing Machines manufactured by Gmaastar Instruments – Machine Controls in Rajkot, Gujarat. Request machine details today.',
+      'Explore industrial Vertical Balancing Machines manufactured by Gmaastar Instruments Machines Controls in Rajkot, Gujarat. Request machine details today.',
   },
   'special-purpose-balancing-machines': {
     title: 'Special-Purpose Balancing Machines | Gmaastar',

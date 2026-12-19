@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
   AdvancedMarker,
   APIProvider,
@@ -25,6 +25,11 @@ interface ResolvedPlace {
 }
 
 const MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+const MAPS_LIBRARIES: string[] = ['places', 'marker'];
+const MAP_CONTAINER_STYLE: React.CSSProperties = {width: '100%', height: '100%'};
+const INTERNAL_ATTRIBUTION_IDS: string[] = ['gmp_mcp_codeassist_v1_aistudio'];
+const MAP_LOAD_TIMEOUT_MS = 12_000;
+const PLACE_LOOKUP_KEY = `${COMPANY_PROFILE.officialAddress.mapsSearchQuery}||${COMPANY_PROFILE.officialAddress.mapsFallbackQuery}`;
 
 const MapFallbackCard: React.FC<{statusNote: string}> = ({statusNote}) => (
   <div className="w-full h-[360px] rounded-md border border-[var(--border-subtle)] bg-[var(--surface-card-muted)] theme-pattern-surface p-6 flex flex-col items-center justify-center text-center space-y-4">
@@ -52,6 +57,68 @@ const MapFallbackCard: React.FC<{statusNote: string}> = ({statusNote}) => (
   </div>
 );
 
+interface PlacesLibLike {
+  Place: {
+    searchByText: (request: {
+      textQuery: string;
+      fields: string[];
+      maxResultCount: number;
+      region: string;
+    }) => Promise<{
+      places?: Array<{
+        location?: {lat: () => number; lng: () => number} | null;
+        formattedAddress?: string | null;
+      }>;
+    }>;
+  };
+}
+
+async function fetchCompanyPlace(
+  placesLib: PlacesLibLike,
+): Promise<ResolvedPlace | null> {
+  const queries = [
+    COMPANY_PROFILE.officialAddress.mapsSearchQuery,
+    COMPANY_PROFILE.officialAddress.mapsFallbackQuery,
+  ];
+
+  for (const query of queries) {
+    try {
+      const response = await placesLib.Place.searchByText({
+        textQuery: query,
+        fields: ['displayName', 'formattedAddress', 'location'],
+        maxResultCount: 1,
+        region: 'IN',
+      });
+
+      const firstPlace = response.places?.[0];
+      if (firstPlace?.location) {
+        return {
+          position: {
+            lat: firstPlace.location.lat(),
+            lng: firstPlace.location.lng(),
+          },
+          displayName: COMPANY_PROFILE.name,
+          formattedAddress:
+            firstPlace.formattedAddress || COMPANY_PROFILE.officialAddress.full,
+        };
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (
+        message.includes('OVER_QUERY_LIMIT') ||
+        message.includes('RESOURCE_EXHAUSTED') ||
+        message.includes('429') ||
+        message.includes('Quota')
+      ) {
+        window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        return null;
+      }
+    }
+  }
+
+  return null;
+}
+
 const CompanyMapInner: React.FC = () => {
   const apiStatus = useApiLoadingStatus();
   const placesLib = useMapsLibrary('places');
@@ -59,60 +126,65 @@ const CompanyMapInner: React.FC = () => {
   const [lookupState, setLookupState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [infoOpen, setInfoOpen] = useState(true);
   const [markerRef, marker] = useAdvancedMarkerRef();
-
-  const resolveLocation = useCallback(async () => {
-    if (!placesLib) return;
-    setLookupState('loading');
-
-    const queries = [
-      COMPANY_PROFILE.officialAddress.mapsSearchQuery,
-      COMPANY_PROFILE.officialAddress.mapsFallbackQuery,
-    ];
-
-    for (const query of queries) {
-      try {
-        const response = await placesLib.Place.searchByText({
-          textQuery: query,
-          fields: ['displayName', 'formattedAddress', 'location'],
-          maxResultCount: 1,
-          region: 'IN',
-        });
-
-        const firstPlace = response.places?.[0];
-        if (firstPlace?.location) {
-          setResolvedPlace({
-            position: {
-              lat: firstPlace.location.lat(),
-              lng: firstPlace.location.lng(),
-            },
-            displayName: COMPANY_PROFILE.name,
-            formattedAddress:
-              firstPlace.formattedAddress || COMPANY_PROFILE.officialAddress.full,
-          });
-          setLookupState('ready');
-          return;
-        }
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        if (
-          message.includes('OVER_QUERY_LIMIT') ||
-          message.includes('RESOURCE_EXHAUSTED') ||
-          message.includes('429') ||
-          message.includes('Quota')
-        ) {
-          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-        }
-      }
-    }
-
-    setLookupState('error');
-  }, [placesLib]);
+  const inFlightRef = useRef<{key: string; promise: Promise<ResolvedPlace | null>} | null>(null);
+  const lastFetchedKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (placesLib) {
-      void resolveLocation();
+    if (apiStatus === APILoadingStatus.FAILED || apiStatus === APILoadingStatus.AUTH_FAILURE) {
+      setLookupState('error');
+      return;
     }
-  }, [placesLib, resolveLocation]);
+
+    if (placesLib) return;
+
+    const timer = window.setTimeout(() => {
+      setLookupState((current) => (current === 'loading' ? 'error' : current));
+    }, MAP_LOAD_TIMEOUT_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [apiStatus, placesLib]);
+
+  useEffect(() => {
+    if (!placesLib) return;
+    if (lastFetchedKeyRef.current === PLACE_LOOKUP_KEY) return;
+
+    let cancelled = false;
+    setLookupState('loading');
+
+    let request = inFlightRef.current;
+    if (!request || request.key !== PLACE_LOOKUP_KEY) {
+      request = {
+        key: PLACE_LOOKUP_KEY,
+        promise: fetchCompanyPlace(placesLib),
+      };
+      inFlightRef.current = request;
+    }
+
+    request.promise
+      .then((place) => {
+        if (cancelled) return;
+        lastFetchedKeyRef.current = PLACE_LOOKUP_KEY;
+        inFlightRef.current = null;
+        if (place) {
+          setResolvedPlace(place);
+          setLookupState('ready');
+        } else {
+          setLookupState('error');
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        lastFetchedKeyRef.current = PLACE_LOOKUP_KEY;
+        inFlightRef.current = null;
+        setLookupState('error');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [placesLib]);
 
   if (apiStatus === APILoadingStatus.FAILED || apiStatus === APILoadingStatus.AUTH_FAILURE) {
     return (
@@ -144,8 +216,8 @@ const CompanyMapInner: React.FC = () => {
         defaultZoom={15}
         defaultCenter={resolvedPlace.position}
         gestureHandling="cooperative"
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        style={{width: '100%', height: '100%'}}
+        internalUsageAttributionIds={INTERNAL_ATTRIBUTION_IDS}
+        style={MAP_CONTAINER_STYLE}
       >
         <AdvancedMarker
           ref={markerRef}
@@ -187,6 +259,12 @@ const CompanyMapInner: React.FC = () => {
 };
 
 export const CompanyLocationMap: React.FC = () => {
+  const [apiLoadError, setApiLoadError] = useState(false);
+
+  const handleApiError = useCallback(() => {
+    setApiLoadError(true);
+  }, []);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -210,17 +288,20 @@ export const CompanyLocationMap: React.FC = () => {
         </a>
       </div>
 
-      {MAPS_API_KEY ? (
+      {!MAPS_API_KEY ? (
+        <MapFallbackCard statusNote="Google Maps API key is not present in the client environment. Use the official Google Maps link above." />
+      ) : apiLoadError ? (
+        <MapFallbackCard statusNote="Interactive map could not load right now. Use the verified Google Maps link below for directions." />
+      ) : (
         <APIProvider
           apiKey={MAPS_API_KEY}
-          libraries={['places', 'marker']}
+          libraries={MAPS_LIBRARIES}
           language="en"
           region="IN"
+          onError={handleApiError}
         >
           <CompanyMapInner />
         </APIProvider>
-      ) : (
-        <MapFallbackCard statusNote="Google Maps API key is not present in the client environment. Use the official Google Maps link above." />
       )}
     </div>
   );

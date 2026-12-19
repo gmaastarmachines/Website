@@ -82,7 +82,7 @@ export function validateEnquiryInput(input: EnquiryFormInput): EnquiryValidation
 export function formatEnquirySummary(input: EnquiryFormInput): string {
   const s = sanitizeEnquiryInput(input);
   const lines = [
-    'Business Enquiry — Gmaastar Instruments – Machine Controls',
+    'Business Enquiry — Gmaastar Instruments Machines Controls',
     `Full Name: ${s.fullName}`,
     s.companyName ? `Company: ${s.companyName}` : null,
     `Email: ${s.email}`,

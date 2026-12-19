@@ -1,10 +1,10 @@
-# ⚙️ Gmaastar Instruments – Machine Controls | Official Website
+# ⚙️ Gmaastar Instruments Machines Controls | Official Website
 
-A modern, responsive industrial manufacturing website built for **Gmaastar Instruments – Machine Controls** (Rajkot, Gujarat, India), showcasing industrial balancing machines, touchscreen encoder technology control panels, industry partners, facility location, and a full-stack business enquiry email system with a Deep Industrial Navy aesthetic and refined GSAP motion.
+A modern, responsive industrial manufacturing website built for **Gmaastar Instruments Machines Controls** (Rajkot, Gujarat, India), showcasing industrial balancing machines, touchscreen encoder technology control panels, industry partners, facility location, and a full-stack business enquiry email system with a Deep Industrial Navy aesthetic and refined GSAP motion.
 
 ## 🚀 Overview
 
-This web application presents the manufacturing capabilities and product lines of **Gmaastar Instruments – Machine Controls**, specializing in Dynamic Balancing Machines, Vertical Balancing Machines, Special-Purpose Balancing Machines, and Fully Touchscreen Encoder Technology Control Panels. It is designed to give industrial buyers, plant engineers, and procurement teams a fast, clear look at verified product categories and direct channels to submit enquiries via email, phone, or WhatsApp.
+This web application presents the manufacturing capabilities and product lines of **Gmaastar Instruments Machines Controls**, specializing in Dynamic Balancing Machines, Vertical Balancing Machines, Special-Purpose Balancing Machines, and Fully Touchscreen Encoder Technology Control Panels. It is designed to give industrial buyers, plant engineers, and procurement teams a fast, clear look at verified product categories and direct channels to submit enquiries via email, phone, or WhatsApp.
 
 ---
 
@@ -63,7 +63,7 @@ Gmaastar Instruments Website Preview:
 
 ## 🎯 Purpose
 
-The primary goal of this project is to provide **Gmaastar Instruments – Machine Controls** with a clear, industrial-grade digital presence that presents verified balancing machine and control panel capabilities and makes it easy for industrial buyers to inspect product lines and send direct business enquiries.
+The primary goal of this project is to provide **Gmaastar Instruments Machines Controls** with a clear, industrial-grade digital presence that presents verified balancing machine and control panel capabilities and makes it easy for industrial buyers to inspect product lines and send direct business enquiries.
 
 ---
 
@@ -137,7 +137,7 @@ npx --yes tsx --test src/data/*.test.ts src/utils/*.test.ts src/server/*.test.ts
 
 ## 🏭 Company Contact
 
-### Gmaastar Instruments – Machine Controls
+### Gmaastar Instruments Machines Controls
 **Executive Contact:** Jeyakumar (Chief Executive)  
 📍 Plot No. 1, Phase 2, R.K. Industrial Park, Rampara Beti Road, Near Hirasar Airport, Rajkot – 360023, Gujarat, India  
 📞 Phone: `+91 99090 02578` / `+91 99253 84153`  
@@ -159,4 +159,4 @@ npx --yes tsx --test src/data/*.test.ts src/utils/*.test.ts src/server/*.test.ts
 
 ## 📄 License
 
-© 2026 Gmaastar Instruments – Machine Controls. All rights reserved.
+© 2026 Gmaastar Instruments Machines Controls. All rights reserved.

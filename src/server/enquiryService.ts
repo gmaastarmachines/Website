@@ -235,7 +235,7 @@ export async function processEnquirySubmission(
 
       const customerSendInfo = await transporter.sendMail({
         from: {
-          name: 'Gmaastar Instruments – Machine Controls',
+          name: 'Gmaastar Instruments Machines Controls',
           address: smtpConfig.user,
         },
         to: validation.sanitized.email,
@@ -262,7 +262,7 @@ export async function processEnquirySubmission(
         receivedAt,
         message: confirmationSent
           ? 'Thank you for your enquiry. Your message has been sent to Gmaastar Instruments, and a confirmation email has been sent to your inbox.'
-          : 'Thank you for your enquiry. Your message has been sent to Gmaastar Instruments – Machine Controls.',
+          : 'Thank you for your enquiry. Your message has been sent to Gmaastar Instruments Machines Controls.',
       },
     };
   } catch (err: unknown) {

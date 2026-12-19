@@ -62,7 +62,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: 'Dynamic Balancing Machines',
     shortName: 'Dynamic Balancing',
     summary:
-      'Industrial dynamic balancing machines engineered and manufactured by Gmaastar Instruments – Machine Controls.',
+      'Industrial dynamic balancing machines engineered and manufactured by Gmaastar Instruments Machines Controls.',
     verifiedScope: [
       'Manufactured in-house at Rajkot, Gujarat',
       'Compatible with Gmaastar balancing machine control panels',
@@ -85,7 +85,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     summary:
       'Industrial vertical balancing machines manufactured for industrial balancing requirements.',
     verifiedScope: [
-      'Manufactured by Gmaastar Instruments – Machine Controls',
+      'Manufactured by Gmaastar Instruments Machines Controls',
       'Compatible with Gmaastar encoder-based control systems',
       'Additional demonstration videos and technical specifications will be added here upon release',
     ],
@@ -106,7 +106,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     summary:
       'Special-purpose balancing machines manufactured to address dedicated industrial balancing requirements.',
     verifiedScope: [
-      'Built by Gmaastar Instruments – Machine Controls',
+      'Built by Gmaastar Instruments Machines Controls',
       'Supported by Gmaastar machine control panel architecture',
       'Additional project models and technical details will be populated as supplied',
     ],
@@ -177,6 +177,6 @@ export const CONTROL_PANEL_VARIANTS: ControlPanelVariant[] = [
 /**
  * Populate this array only with verified individual machine models,
  * photographs, demonstration videos, technical specifications, features,
- * and applications supplied by Gmaastar Instruments – Machine Controls.
+ * and applications supplied by Gmaastar Instruments Machines Controls.
  */
 export const PRODUCTS: ProductModel[] = [];
